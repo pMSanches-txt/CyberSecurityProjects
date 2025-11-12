@@ -4,9 +4,9 @@ import os
 import argparse
 
 # USE SUDO PYTHON3 MAIN.PY --HELP
+# sudo tcpdump -i any -c 5 icmp -w traffic.pcap
 
 def save_pcap(filename, interface, count, bpf_filter):
-
 
     pcap_filename = "traffic.pcap"
 
@@ -51,6 +51,9 @@ def analyze_pcap(pcap_file):
     """
     Reads a pcap file and prints a summary of each packet.
     """
+
+    print("analysing")
+
     try:
         packets = rdpcap(pcap_file)
         for packet in packets:
@@ -79,4 +82,4 @@ if __name__ == "__main__":
     print(f"Output file: {args.output}")
 
     if save_pcap(args.output, args.interface, args.count, args.filter):
-        analyze_pcap("traffic.pcap")
+        analyze_pcap()
